@@ -22,6 +22,16 @@ class Manager:
     """
     Manager class responsible for loading data and providing methods
     to manage apartments, tenants, transfers, bills, and apartment events.
+
+    Attributes:
+    ----------
+        parameters (Parameters): Paths to JSON files and business limits.
+        apartments (dict[str, Apartment]): Apartments keyed by apartment key.
+        tenants (dict[str, Tenant]): Tenants keyed by tenant key.
+        transfers (list[Transfer]): All payments and refunds.
+        bills (list[Bill]): All bills for the apartments.
+        tenants_blacklist (list[TenantBlacklistEntry]): Blacklisted tenants.
+        apartment_events (list[ApartmentEvent]): Events such as repairs.
     """
 
     def __init__(self, parameters: Parameters):
@@ -193,7 +203,16 @@ class Manager:
         return total_deposits - total_due
 
     def get_annual_balance(self, year: int) -> float:
-        """Calculate the annual balance for a given year based on transfers and bills."""
+        """Calculate the annual balance for a given year.
+
+        Args:
+        ----
+            year (int): The year for which to calculate the balance.
+
+        Returns:
+        -------
+            float: Income from transfers minus the sum of bills.
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
