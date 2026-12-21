@@ -179,7 +179,23 @@ class Manager:
         return output
 
     def calculate_tax(self, year: int, month: int, tax_rate: float) -> float:
-        """Calculate the tax amount based on the total income from transfers."""
+        """Calculate the tax amount based on the total income from transfers.
+
+        Args:
+        ----
+            year (int): The settlement year.
+            month (int): The settlement month (1-12).
+            tax_rate (float): The tax rate, e.g. 0.085 for 8.5%.
+
+        Returns:
+        -------
+            float: The tax amount rounded to whole PLN.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.calculate_tax(year=2024, month=1, tax_rate=0.085)
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
@@ -212,6 +228,11 @@ class Manager:
         Returns:
         -------
             float: Income from transfers minus the sum of bills.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2024)
         """
         total_income = sum(
             transfer.amount_pln
